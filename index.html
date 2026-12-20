@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<title>ছোটদের শেখার ঘর</title>
+<meta name="claude:search" content="A bilingual Bangla and English learning app for children aged 4 to 6. Teachers can use it on a smart TV, tablet, laptop or phone. It has letters, numbers, colors, shapes, fruits, animals and rhymes, each with a learn mode and a tap-to-answer game. Similar to a kindergarten flashcard app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff7a45">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7e6;--card:#fff;--ink:#2b2b3a;--pri:#ff7a45;--ok:#2eb872;--bad:#ef5350;--chip:#ffe3c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1b2e;--card:#2b2945;--ink:#f6f1ff;--chip:#3d3a63}}
+:root[data-theme="dark"]{--bg:#1d1b2e;--card:#2b2945;--ink:#f6f1ff;--chip:#3d3a63}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',system-ui,sans-serif}
+#app{display:flex;flex-direction:column;height:100%}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px}
+h1{flex:1;margin:0;font-size:clamp(20px,4vh,32px)}
+h2{margin:8px 16px 0;font-size:24px}
+.b{min-height:64px;min-width:64px;border:0;border-radius:20px;font:inherit;font-size:22px;background:var(--pri);color:#fff;cursor:pointer;padding:0 18px}
+.b.sm{background:var(--chip);color:var(--ink)}
+.b.on{background:var(--pri);color:#fff}
+.home{overflow:auto;flex:1;padding-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:12px 16px}
+.t{min-height:120px;border:0;border-radius:24px;background:var(--card);color:var(--ink);font:inherit;font-size:22px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.t span{font-size:44px}
+.card{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:6px 14px;background:var(--card);border-radius:28px;cursor:pointer;text-align:center;overflow:hidden}
+.big{font-size:min(28vh,38vw);line-height:1.1;font-weight:700;color:var(--pri)}
+.big.w{font-size:min(15vh,17vw)}
+.em{font-size:min(15vh,20vw);line-height:1.2;word-break:break-all;padding:0 10px}
+.wd{font-size:min(7vh,9vw);font-weight:700}
+.rh{font-size:min(5vh,6vw);line-height:1.7;padding:6px 14px}
+nav{display:flex;align-items:center;gap:10px;padding:8px 14px}
+.strip{flex:1;display:flex;gap:8px;overflow-x:auto;padding:4px}
+.c{min-width:56px;min-height:56px;border:0;border-radius:14px;background:var(--chip);color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
+.c.on{background:var(--pri);color:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:8px 14px 14px}
+.opts .b{min-width:130px;min-height:84px;font-size:clamp(26px,6vh,44px);background:var(--card);color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.opts .b.ok{background:var(--ok);color:#fff}
+.opts .b.bad{background:var(--bad);color:#fff;animation:sh .4s}
+.opts small{display:block;font-size:16px}
+#msg{min-height:40px;text-align:center;font-size:26px;font-weight:700}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style></head>
+<body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const L=(s,f)=>s.split(',').map(x=>f(x.split('|')));
+const bl=a=>({t:a[0],w:a[1],e:a[2]});
+const D='০১২৩৪৫৬৭৮৯',bd=n=>String(n).replace(/\d/g,d=>D[d]);
+const bw='এক,দুই,তিন,চার,পাঁচ,ছয়,সাত,আট,নয়,দশ,এগারো,বারো,তেরো,চৌদ্দ,পনেরো,ষোলো,সতেরো,আঠারো,ঊনিশ,বিশ'.split(',');
+const ew='One,Two,Three,Four,Five,Six,Seven,Eight,Nine,Ten,Eleven,Twelve,Thirteen,Fourteen,Fifteen,Sixteen,Seventeen,Eighteen,Nineteen,Twenty'.split(',');
+const ic=['🍎','⭐','🐟','🎈','🌸'];
+const num=bn=>bw.map((w,i)=>{const e=ic[i%5].repeat(i+1);return bn?{t:bd(i+1),w,e,s:w}:{t:String(i+1),w:ew[i],e,s:ew[i]}});
+const EN='Apple|🍎,Ball|⚽,Cat|🐱,Dog|🐶,Egg|🥚,Fish|🐟,Goat|🐐,Hat|🎩,Ice cream|🍦,Jug|🏺,Kite|🪁,Lion|🦁,Moon|🌙,Nest|🪹,Orange|🍊,Parrot|🦜,Queen|👸,Rabbit|🐰,Sun|☀️,Tree|🌳,Umbrella|☂️,Van|🚐,Watch|⌚,Xylophone|🎹,Yo-yo|🪀,Zebra|🦓'.split(',').map((x,i)=>{const[w,e]=x.split('|'),c=String.fromCharCode(65+i);return{t:c+c.toLowerCase(),s:c,w,e}});
+const TP=[
+{id:'bv',g:'বাংলা',n:'স্বরবর্ণ',e:'অ',l:'bn',sw:1,items:L('অ|অজগর|🐍,আ|আম|🥭,ই|ইঁদুর|🐭,ঈ|ঈগল|🦅,উ|উট|🐪,ঊ|ঊষা|🌅,ঋ|ঋষি|🧘,এ|একতারা|🎸,ঐ|ঐরাবত|🐘,ও|ওড়না|🧣,ঔ|ঔষধ|💊',bl)},
+{id:'bc',g:'বাংলা',n:'ব্যঞ্জনবর্ণ',e:'ক',l:'bn',sw:1,items:L('ক|কলা|🍌,খ|খরগোশ|🐰,গ|গরু|🐄,ঘ|ঘড়ি|⏰,ঙ|রঙ|🌈,চ|চাঁদ|🌙,ছ|ছাতা|☂️,জ|জাহাজ|🚢,ঝ|ঝড়|🌪️,ঞ|ঝিঙে|🥒,ট|টাকা|💰,ঠ|ঠোঁট|👄,ড|ডিম|🥚,ঢ|ঢোল|🥁,ণ|ঘণ্টা|🔔,ত|তারা|⭐,থ|থালা|🍽️,দ|দুধ|🥛,ধ|ধান|🌾,ন|নৌকা|⛵,প|পাখি|🐦,ফ|ফুল|🌸,ব|বই|📖,ভ|ভাত|🍚,ম|মাছ|🐟,য|যন্ত্র|⚙️,র|রাজা|🤴,ল|লেবু|🍋,শ|শাপলা|🪷,ষ|ষাঁড়|🐂,স|সূর্য|☀️,হ|হাতি|🐘,ং|রং|🎨,ঃ|দুঃখ|😢',bl)},
+{id:'bn',g:'বাংলা',n:'গণনা ১-২০',e:'১',l:'bn',items:num(1)},
+{id:'ea',g:'English',n:'ABC',e:'A',l:'en',sw:1,items:EN},
+{id:'en',g:'English',n:'Numbers 1-20',e:'1',l:'en',items:num(0)},
+{id:'co',g:'রং, আকার, ফল, প্রাণী',n:'রং Colors',e:'🎨',l:'bo',items:L('লাল|Red|🔴,নীল|Blue|🔵,হলুদ|Yellow|🟡,সবুজ|Green|🟢,কমলা|Orange|🟠,বেগুনি|Purple|🟣,বাদামি|Brown|🟤,কালো|Black|⚫,সাদা|White|⚪',bl)},
+{id:'sh',g:'রং, আকার, ফল, প্রাণী',n:'আকার Shapes',e:'🔺',l:'bo',items:L('বৃত্ত|Circle|⭕,বর্গ|Square|🟦,ত্রিভুজ|Triangle|🔺,তারা|Star|⭐,হৃদয়|Heart|❤️,রম্বস|Diamond|🔷',bl)},
+{id:'fr',g:'রং, আকার, ফল, প্রাণী',n:'ফল Fruits',e:'🍎',l:'bo',items:L('আম|Mango|🥭,কলা|Banana|🍌,আপেল|Apple|🍎,কমলা|Orange|🍊,আঙুর|Grapes|🍇,তরমুজ|Watermelon|🍉,আনারস|Pineapple|🍍,স্ট্রবেরি|Strawberry|🍓',bl)},
+{id:'an',g:'রং, আকার, ফল, প্রাণী',n:'প্রাণী Animals',e:'🐘',l:'bo',items:L('গরু|Cow|🐄,ছাগল|Goat|🐐,বিড়াল|Cat|🐱,কুকুর|Dog|🐶,হাতি|Elephant|🐘,বাঘ|Tiger|🐯,সিংহ|Lion|🦁,বানর|Monkey|🐒,পাখি|Bird|🐦,মাছ|Fish|🐟',bl)},
+{id:'rb',g:'ছড়া',n:'বাংলা ছড়া',e:'🎶',l:'bn',r:1,items:[{t:'আতা গাছে তোতা পাখি',e:'🦜',w:'আতা গাছে তোতা পাখি,|ডালিম গাছে মউ,|এত ডাকি তবু কেন|কথা কও না বউ।'},{t:'এক দুই',e:'🌸',w:'এক দুই, ফুল তুলি,|তিন চার, কলা ধরি,|পাঁচ ছয়, আম খাই,|সাত আট, গান গাই।'}]},
+{id:'re',g:'ছড়া',n:'English Rhymes',e:'🎵',l:'en',r:1,items:[{t:'Twinkle, Twinkle',e:'⭐',w:'Twinkle, twinkle, little star,|how I wonder what you are!|Up above the world so high,|like a diamond in the sky.'},{t:'Humpty Dumpty',e:'🥚',w:'Humpty Dumpty sat on a wall,|Humpty Dumpty had a great fall.|All the king’s horses and all the king’s men|couldn’t put Humpty together again.'}]}
+];
+let T,i=0,m='l',q,score=0;
+function say(p){try{speechSynthesis.cancel();p.forEach(([x,l])=>{const u=new SpeechSynthesisUtterance(x);u.lang=l;u.rate=.8;speechSynthesis.speak(u)})}catch(e){}}
+function spk(){const it=T.items[i];if(T.r)return say([[it.t+'. '+it.w.replace(/\|/g,' '),T.l=='bn'?'bn-BD':'en-US']]);
+say(T.l=='bo'?[[it.t,'bn-BD'],[it.w,'en-US']]:T.l=='bn'?[[it.s||it.t,'bn-BD'],[it.w,'bn-BD']]:[[it.s||it.t,'en-US'],[it.w,'en-US']])}
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+function home(){T=null;$('#app').innerHTML='<header><h1>🏠 ছোটদের শেখার ঘর</h1><button class="b sm" onclick="fs()">⛶</button></header><main class="home">'+[...new Set(TP.map(x=>x.g))].map(g=>'<h2>'+g+'</h2><div class="grid">'+TP.filter(x=>x.g==g).map(x=>'<button class="t" onclick="go(\''+x.id+'\')"><span>'+x.e+'</span>'+x.n+'</button>').join('')+'</div>').join('')+'</main>'}
+function go(id){T=TP.find(x=>x.id==id);i=0;m='l';view()}
+function md(x){m=x;x=='p'?nq():view()}
+function bar(){return '<header><button class="b sm" onclick="home()">←</button><h1>'+T.e+' '+T.n+'</h1>'+(T.r?'':'<button class="b sm '+(m=='l'?'on':'')+'" onclick="md(\'l\')">📖 শেখো</button><button class="b sm '+(m=='p'?'on':'')+'" onclick="md(\'p\')">🎮 খেলো</button>')+'<span id="sc">'+(m=='p'?'⭐ '+score:'')+'</span><button class="b sm" onclick="fs()">⛶</button></header>'}
+function view(){const it=T.items[i];let c;
+if(T.r)c='<div class="em">'+it.e+'</div><div class="wd">'+it.t+'</div><div class="rh">'+it.w.replace(/\|/g,'<br>')+'</div>';
+else c='<div class="big'+(it.t.length>2?' w':'')+'">'+it.t+'</div><div class="em" style="'+(it.e.length>30?'font-size:min(6vh,7vw)':'')+'">'+it.e+'</div><div class="wd">'+(T.l=='bo'?it.w:T.sw?it.w:it.w)+'</div>';
+$('#app').innerHTML=bar()+'<div class="card" onclick="spk()">'+c+'</div><nav><button class="b" onclick="mv(-1)">◀</button><div class="strip">'+T.items.map((x,k)=>'<button class="c'+(k==i?' on':'')+'" onclick="i='+k+';view();spk()">'+(T.r?k+1:x.t)+'</button>').join('')+'</div><button class="b" onclick="mv(1)">▶</button></nav>';
+const a=document.querySelector('.c.on');if(a)a.scrollIntoView({inline:'center',block:'nearest'})}
+function mv(d){i=(i+d+T.items.length)%T.items.length;view();spk()}
+function nq(){const it=T.items[Math.random()*T.items.length|0];let o=[it];while(o.length<3){const x=T.items[Math.random()*T.items.length|0];if(!o.includes(x))o.push(x)}
+o.sort(()=>Math.random()-.5);q=it;
+$('#app').innerHTML=bar()+'<div class="card"><div class="em" style="'+(it.e.length>30?'font-size:min(8vh,9vw)':'')+'">'+it.e+'</div>'+(T.sw?'<div class="wd">'+it.w+'</div>':'')+'<div class="rh">'+(T.l=='en'?'Which one?':T.l=='bo'?'এটা কী? What is it?':'কোনটা?')+'</div></div><div id="msg"></div><div class="opts">'+o.map(x=>'<button class="b" onclick="ans(this,'+(x==it?1:0)+')">'+x.t+(T.l=='bo'?'<small>'+x.w+'</small>':'')+'</button>').join('')+'</div>'}
+function ans(b,ok){if(ok){score++;b.classList.add('ok');$('#msg').textContent='⭐ সাবাস! Great!';$('#sc').textContent='⭐ '+score;document.querySelectorAll('.opts .b').forEach(x=>x.disabled=true);say([['সাবাস','bn-BD']]);setTimeout(nq,1400)}else{b.classList.add('bad');b.disabled=true;$('#msg').textContent='আবার চেষ্টা করো! Try again!'}}
+addEventListener('keydown',e=>{if(!T||T.r&&0||m!='l')return;if(e.key=='ArrowRight'||e.key==' '){e.preventDefault();mv(1)}if(e.key=='ArrowLeft')mv(-1)});
+home();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
